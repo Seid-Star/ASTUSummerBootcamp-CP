@@ -1,8 +1,7 @@
 class Solution:
-    def twoSum(self,nums:List[int],target:int)->List[int]:
-        arr={}
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
         for i in range(len(nums)):
-            a=target-nums[i]
-            if a in arr:
-                return i,arr[a]
-            arr[nums[i]]=i
+            for j in range(i+1,len(nums)):
+                if nums[i]+nums[j]==target:
+                    return [i,j]
+        
